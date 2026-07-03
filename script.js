@@ -16,19 +16,21 @@ const motdText = el("motdText");
 const queryState = el("queryState");
 const copyBtn = el("copyBtn");
 
-function renderPlayers(names) {
-  if (!names || names.length === 0) {
+function renderPlayers(players) {
+  if (!players || players.length === 0) {
     playersList.innerHTML = `<div class="empty-players">Сейчас никого нет на сервере</div>`;
     return;
   }
-  playersList.innerHTML = names
-    .map(
-      (name) => `
+  playersList.innerHTML = players
+    .map((p) => {
+      const name = typeof p === "string" ? p : p.name;
+      const skinRef = typeof p === "string" ? p : p.uuid || p.name;
+      return `
       <div class="player-row">
-        <img src="https://mc-heads.net/avatar/${encodeURIComponent(name)}/22" alt="" loading="lazy">
+        <img src="https://mc-heads.net/avatar/${encodeURIComponent(skinRef)}/22" alt="" loading="lazy">
         <span>${name}</span>
-      </div>`
-    )
+      </div>`;
+    })
     .join("");
 }
 
