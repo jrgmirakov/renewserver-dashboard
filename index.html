@@ -83,24 +83,43 @@
       кнопки открывают настоящую страницу, вы завершаете действие в один клик.
     </p>
     <div class="actions-row">
-      <a class="action-btn renew" href="https://freemcserver.net/server/2101189/renew-with-ads" target="_blank" rel="noopener">
+      <button class="action-btn renew" data-target="https://freemcserver.net/server/2101189/renew-with-ads">
         <span class="a-icon">↻</span>
         <span class="a-text">
           <b>Продлить сервер</b>
           <small>renew-with-ads</small>
         </span>
-      </a>
-      <a class="action-btn start" href="https://freemcserver.net/server/2101189/start" target="_blank" rel="noopener">
+      </button>
+      <button class="action-btn start" data-target="https://freemcserver.net/server/2101189/start">
         <span class="a-icon">▶</span>
         <span class="a-text">
           <b>Запустить сервер</b>
           <small>start</small>
         </span>
-      </a>
+      </button>
     </div>
   </section>
 
 </main>
+
+<div class="modal-overlay" id="leaveModal">
+  <div class="modal-card">
+    <div class="modal-icon">⚠</div>
+    <h3>Вы покидаете renewserver</h3>
+    <p>
+      Сейчас откроется официальная страница <b>freemcserver.net</b> — там нужно будет
+      пройти проверку Cloudflare и нажать кнопку самостоятельно.
+    </p>
+    <p class="modal-note">
+      Обратно сюда автоматически не вернёт — просто нажмите «Назад» в браузере
+      или снова откройте <b id="modalDomain">renewserver.mooo.com</b>.
+    </p>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="modalCancel">Отмена</button>
+      <button class="modal-btn continue" id="modalContinue">Продолжить →</button>
+    </div>
+  </div>
+</div>
 
 <footer>
   неофициальный дашборд · данные о статусе публичны · Powered by <a href="https://freemcserver.net" target="_blank" rel="noopener">FreeMcServer.net</a>

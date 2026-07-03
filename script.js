@@ -84,3 +84,31 @@ copyBtn.addEventListener("click", async () => {
 
 loadStatus();
 setInterval(loadStatus, REFRESH_MS);
+
+const leaveModal = el("leaveModal");
+const modalCancel = el("modalCancel");
+const modalContinue = el("modalContinue");
+let pendingTarget = null;
+
+document.querySelectorAll(".action-btn[data-target]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    pendingTarget = btn.dataset.target;
+    leaveModal.classList.add("show");
+  });
+});
+
+modalCancel.addEventListener("click", () => {
+  pendingTarget = null;
+  leaveModal.classList.remove("show");
+});
+
+leaveModal.addEventListener("click", (e) => {
+  if (e.target === leaveModal) {
+    pendingTarget = null;
+    leaveModal.classList.remove("show");
+  }
+});
+
+modalContinue.addEventListener("click", () => {
+  if (pendingTarget) window.location.href = pendingTarget;
+});

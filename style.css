@@ -168,10 +168,10 @@ h1,h2,.brand-text,.stat-num{ font-family:'Space Grotesk', sans-serif; }
 @media (max-width: 560px){ .actions-row{ grid-template-columns: 1fr; } }
 
 .action-btn{
-  display:flex; align-items:center; gap:14px;
+  display:flex; align-items:center; gap:14px; width:100%; text-align:left;
   padding: 16px 18px; border-radius:14px; text-decoration:none; color:#fff;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
-  border: 1px solid transparent;
+  border: 1px solid transparent; font-family: inherit; cursor:pointer;
 }
 .action-btn:hover{ transform: translateY(-2px); }
 .action-btn .a-icon{ font-size:20px; }
@@ -191,3 +191,44 @@ footer{
   text-align:center; font-size:12px; color: var(--dim); padding: 20px 20px 40px;
 }
 footer a{ color: var(--teal); text-decoration:none; }
+
+.modal-overlay{
+  position:fixed; inset:0; z-index:50;
+  background: rgba(5,4,10,0.72); backdrop-filter: blur(6px);
+  display:none; align-items:center; justify-content:center; padding:20px;
+}
+.modal-overlay.show{ display:flex; animation: fadeIn 0.15s ease; }
+@keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+
+.modal-card{
+  width:100%; max-width: 420px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)), var(--bg);
+  border:1px solid var(--line); border-radius:18px; padding: 28px;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6);
+  animation: pop 0.18s ease;
+}
+@keyframes pop{ from{ transform: scale(0.95); opacity:0; } to{ transform: scale(1); opacity:1; } }
+
+.modal-icon{
+  width:44px; height:44px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  background: rgba(251,191,36,0.15); color: var(--amber);
+  font-size:20px; margin-bottom:14px;
+}
+.modal-card h3{ font-family:'Space Grotesk', sans-serif; font-size:19px; margin-bottom:10px; }
+.modal-card p{ font-size:13px; color: var(--dim); line-height:1.6; margin-bottom:10px; }
+.modal-card p b{ color: var(--ink); }
+.modal-note{
+  background: rgba(255,255,255,0.03); border:1px solid var(--line);
+  border-radius:10px; padding:10px 12px; font-size:12px !important;
+}
+
+.modal-actions{ display:flex; gap:10px; margin-top:20px; }
+.modal-btn{
+  flex:1; padding:12px; border-radius:10px; border:none; font-weight:600; font-size:13px;
+  cursor:pointer; font-family: inherit;
+}
+.modal-btn.cancel{ background: rgba(255,255,255,0.06); color: var(--ink); }
+.modal-btn.continue{
+  background: linear-gradient(135deg, #7c3aed, #2dd4bf); color:#fff;
+}
