@@ -1,4 +1,4 @@
-const SERVER_HOST = "mc2101189.fmcs.cloud";
+const SERVER_HOST = "Project12.mooo.com";
 const SERVER_PORT = "46573";
 const API_URL = `https://api.mcsrvstat.us/3/${SERVER_HOST}:${SERVER_PORT}`;
 const REFRESH_MS = 30000;
