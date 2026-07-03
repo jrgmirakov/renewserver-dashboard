@@ -6,16 +6,14 @@
 <title>Project12 · Server Dashboard</title>
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="sky"></div>
-<div class="clouds"></div>
 
 <header class="topbar">
   <div class="brand">
-    <span class="block-icon">🟩</span>
-    <span class="brand-text">RENEWSERVER</span>
+    <span class="brand-mark"></span>
+    <span class="brand-text">RenewServer</span>
   </div>
   <div class="live-pill" id="liveStatus">
     <span class="dot" id="liveDot"></span>
@@ -26,38 +24,35 @@
 <main class="stage">
 
   <section class="hero">
-    <div class="sign">
-      <span class="hero-kicker">✦ MINECRAFT SERVER ✦</span>
-      <h1 id="serverName">Project12</h1>
-      <p class="hero-sub">
-        <code id="fullAddress">Project12.mooo.com:46573</code>
-        <button id="copyBtn" title="Скопировать адрес">📋</button>
-      </p>
+    <span class="hero-eyebrow">Minecraft Server</span>
+    <h1 id="serverName">Project12</h1>
+    <div class="address-row">
+      <code id="fullAddress">Project12.mooo.com:46573</code>
+      <button id="copyBtn" title="Скопировать адрес">Copy</button>
     </div>
   </section>
 
   <section class="stats">
     <div class="stat-card">
-      <span class="stat-icon">🧑‍🤝‍🧑</span>
       <span class="stat-num" id="playersOnline">–</span>
-      <span class="stat-label">ONLINE</span>
+      <span class="stat-label">Игроков онлайн</span>
     </div>
     <div class="stat-card">
-      <span class="stat-icon">🎫</span>
       <span class="stat-num" id="playersMax">–</span>
-      <span class="stat-label">SLOTS</span>
+      <span class="stat-label">Максимум слотов</span>
     </div>
     <div class="stat-card">
-      <span class="stat-icon">⛏️</span>
       <span class="stat-num" id="versionNum">–</span>
-      <span class="stat-label">VERSION</span>
+      <span class="stat-label">Версия</span>
     </div>
   </section>
 
   <section class="panel-grid">
 
-    <article class="panel players-panel">
-      <h2>🧱 Игроки на сервере</h2>
+    <article class="panel">
+      <div class="panel-head">
+        <h2>Игроки на сервере</h2>
+      </div>
       <div id="playersList" class="players-list">
         <div class="skeleton-row"></div>
         <div class="skeleton-row"></div>
@@ -65,10 +60,13 @@
     </article>
 
     <article class="panel">
-      <h2>📜 MOTD</h2>
-      <p class="motd" id="motdText">—</p>
-
-      <h2 class="mt">⚙ Протокол</h2>
+      <div class="panel-head">
+        <h2>Сведения</h2>
+      </div>
+      <div class="kv">
+        <span>MOTD</span>
+        <span id="motdText">—</span>
+      </div>
       <div class="kv">
         <span>Query</span>
         <span id="queryState">—</span>
@@ -81,25 +79,20 @@
 
   </section>
 
-  <section class="actions-panel">
+  <section class="panel actions-panel">
+    <div class="panel-head">
+      <h2>Управление сервером</h2>
+    </div>
     <p class="actions-note">
-      ⚠ Продление и запуск требуют проверки Cloudflare на официальной панели FreeMcServer —
-      кнопки открывают настоящую страницу, вы завершаете действие в один клик.
+      Продление и запуск требуют проверки Cloudflare на официальной панели FreeMcServer.
+      Кнопки открывают настоящую страницу — действие завершается вручную.
     </p>
     <div class="actions-row">
-      <button class="action-btn renew" data-target="https://freemcserver.net/server/2101189/renew">
-        <span class="a-icon">🔄</span>
-        <span class="a-text">
-          <b>ПРОДЛИТЬ СЕРВЕР</b>
-          <small>/renew</small>
-        </span>
+      <button class="action-btn primary" data-target="https://freemcserver.net/server/2101189/renew">
+        Продлить сервер
       </button>
-      <button class="action-btn start" data-target="https://freemcserver.net/server/2101189/start">
-        <span class="a-icon">▶</span>
-        <span class="a-text">
-          <b>ЗАПУСТИТЬ СЕРВЕР</b>
-          <small>/start</small>
-        </span>
+      <button class="action-btn secondary" data-target="https://freemcserver.net/server/2101189/start">
+        Запустить сервер
       </button>
     </div>
   </section>
@@ -108,25 +101,24 @@
 
 <div class="modal-overlay" id="leaveModal">
   <div class="modal-card">
-    <div class="modal-icon">⚠</div>
-    <h3>ВЫ ПОКИДАЕТЕ RENEWSERVER</h3>
+    <h3>Вы покидаете RenewServer</h3>
     <p>
-      Сейчас откроется официальная страница <b>freemcserver.net</b> — там нужно будет
-      пройти проверку Cloudflare и нажать кнопку самостоятельно.
+      Сейчас откроется официальная страница <b>freemcserver.net</b>. Там нужно пройти
+      проверку Cloudflare и подтвердить действие самостоятельно.
     </p>
     <p class="modal-note">
-      Обратно сюда автоматически не вернёт — просто нажмите «Назад» в браузере
-      или снова откройте <b id="modalDomain">renewserver.mooo.com</b>.
+      Автоматически назад не вернёт — используйте «Назад» в браузере
+      или снова откройте <b>renewserver.mooo.com</b>.
     </p>
     <div class="modal-actions">
       <button class="modal-btn cancel" id="modalCancel">Отмена</button>
-      <button class="modal-btn continue" id="modalContinue">Продолжить →</button>
+      <button class="modal-btn continue" id="modalContinue">Продолжить</button>
     </div>
   </div>
 </div>
 
 <footer>
-  неофициальный дашборд · данные о статусе публичны · Powered by <a href="https://freemcserver.net" target="_blank" rel="noopener">FreeMcServer.net</a>
+  Неофициальный дашборд статуса · данные публичны · Powered by <a href="https://freemcserver.net" target="_blank" rel="noopener">FreeMcServer.net</a>
 </footer>
 
 <script src="script.js"></script>
