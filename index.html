@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project12 — Server Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<header class="logo">
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="url(#g)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M12 2V22M3 7L12 12M21 7L12 12" stroke="url(#g)" stroke-width="1.2" opacity="0.6"/>
+    <defs><linearGradient id="g" x1="3" y1="2" x2="21" y2="22"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+  </svg>
+  <span>RENEW<b>SERVER</b></span>
+</header>
+
+<main class="wrap">
+
+  <section class="card title-card">
+    <h1 id="serverName">Project12</h1>
+    <p class="muted">Server ID: <span id="serverId">2101189</span></p>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2><span class="icon">🖥️</span> Server Information</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="label">Running State</span>
+          <span class="badge" id="stateBadge">Checking…</span>
+        </div>
+        <div class="row">
+          <span class="label">Server Address</span>
+          <code id="serverAddress">mc2101189.fmcs.cloud</code>
+        </div>
+        <div class="row">
+          <span class="label">Server Port</span>
+          <code id="serverPort">46573</code>
+        </div>
+        <div class="row">
+          <span class="label">Version</span>
+          <span id="serverVersion">—</span>
+        </div>
+      </div>
+      <p class="updates">↻ Обновляется каждую минуту</p>
+      <button class="btn btn-outline" id="copyBtn">📋 Copy Server Address</button>
+    </div>
+
+    <div class="card">
+      <h2><span class="icon">👥</span> Online Players</h2>
+      <div class="players-pill" id="playersPill">0/0 players online</div>
+      <div class="empty-box" id="playersBox">
+        <div class="empty-icon">👥</div>
+        <p id="playersMsg">Загрузка статуса…</p>
+      </div>
+      <div class="motd-box">
+        <span class="label">Server Message</span>
+        <p id="motd">—</p>
+      </div>
+      <p class="updates">↻ Обновляется каждые 5 минут</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="icon">🕒</span> Управление сервером</h2>
+    <p class="muted small">
+      Продление и включение проходят через официальную панель FreeMcServer (защита Cloudflare) —
+      кнопки открывают настоящую страницу в новой вкладке, вы завершаете действие сами.
+    </p>
+    <div class="actions">
+      <a class="btn btn-renew" href="https://freemcserver.net/server/2101189/renew-with-ads" target="_blank" rel="noopener">
+        ↻ Renew Server
+      </a>
+      <a class="btn btn-start" href="https://freemcserver.net/server/2101189" target="_blank" rel="noopener">
+        ▶ Open Server Panel
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Powered by <a href="https://freemcserver.net" target="_blank" rel="noopener">FreeMcServer.net</a> · неофициальный дашборд статуса
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
