@@ -1,14 +1,36 @@
 const SERVER_HOST = "mc2101189.fmcs.cloud";
 const SERVER_PORT = "46573";
 const API_URL = `https://api.mcsrvstat.us/3/${SERVER_HOST}:${SERVER_PORT}`;
+const REFRESH_MS = 30000;
 
-const stateBadge = document.getElementById("stateBadge");
-const playersPill = document.getElementById("playersPill");
-const playersBox = document.getElementById("playersBox");
-const playersMsg = document.getElementById("playersMsg");
-const motd = document.getElementById("motd");
-const serverVersion = document.getElementById("serverVersion");
-const copyBtn = document.getElementById("copyBtn");
+const el = (id) => document.getElementById(id);
+
+const liveStatus = el("liveStatus");
+const liveDot = el("liveDot");
+const liveText = el("liveText");
+const playersOnline = el("playersOnline");
+const playersMax = el("playersMax");
+const versionNum = el("versionNum");
+const playersList = el("playersList");
+const motdText = el("motdText");
+const queryState = el("queryState");
+const copyBtn = el("copyBtn");
+
+function renderPlayers(names) {
+  if (!names || names.length === 0) {
+    playersList.innerHTML = `<div class="empty-players">Сейчас никого нет на сервере</div>`;
+    return;
+  }
+  playersList.innerHTML = names
+    .map(
+      (name) => `
+      <div class="player-row">
+        <img src="https://mc-heads.net/avatar/${encodeURIComponent(name)}/22" alt="" loading="lazy">
+        <span>${name}</span>
+      </div>`
+    )
+    .join("");
+}
 
 async function loadStatus() {
   try {
@@ -16,34 +38,36 @@ async function loadStatus() {
     const data = await res.json();
 
     if (data.online) {
-      stateBadge.textContent = "Online";
-      stateBadge.classList.add("online");
+      liveStatus.classList.remove("off");
+      liveStatus.classList.add("on");
+      liveText.textContent = "online";
 
       const online = data.players?.online ?? 0;
       const max = data.players?.max ?? 0;
-      playersPill.textContent = `${online}/${max} players online`;
+      playersOnline.textContent = online;
+      playersMax.textContent = max;
+      versionNum.textContent = data.version || "—";
+      motdText.textContent = (data.motd?.clean || []).join(" ") || "—";
+      queryState.textContent = data.players?.list ? "включён" : "нет данных об именах";
 
-      if (online > 0 && data.players?.list?.length) {
-        playersBox.innerHTML = data.players.list
-          .map(p => `<div class="player-row">${p}</div>`)
-          .join("");
-      } else {
-        playersMsg.textContent = "No players online";
-      }
-
-      motd.textContent = (data.motd?.clean || []).join(" ") || "—";
-      serverVersion.textContent = data.version || "—";
+      renderPlayers(data.players?.list);
     } else {
-      stateBadge.textContent = "Stopped";
-      stateBadge.classList.remove("online");
-      playersPill.textContent = "0/0 players online";
-      playersMsg.textContent = "Server is offline";
-      motd.textContent = "—";
-      serverVersion.textContent = "—";
+      liveStatus.classList.remove("on");
+      liveStatus.classList.add("off");
+      liveText.textContent = "offline";
+
+      playersOnline.textContent = "0";
+      playersMax.textContent = "0";
+      versionNum.textContent = "—";
+      motdText.textContent = "Сервер выключен";
+      queryState.textContent = "—";
+      renderPlayers([]);
     }
   } catch (err) {
-    stateBadge.textContent = "Unknown";
-    playersMsg.textContent = "Не удалось получить статус";
+    liveStatus.classList.remove("on");
+    liveStatus.classList.add("off");
+    liveText.textContent = "нет связи";
+    playersList.innerHTML = `<div class="empty-players">Не удалось получить статус сервера</div>`;
   }
 }
 
@@ -51,12 +75,12 @@ copyBtn.addEventListener("click", async () => {
   const addr = `${SERVER_HOST}:${SERVER_PORT}`;
   try {
     await navigator.clipboard.writeText(addr);
-    copyBtn.textContent = "✓ Copied!";
-    setTimeout(() => (copyBtn.textContent = "📋 Copy Server Address"), 1500);
+    copyBtn.textContent = "✓";
+    setTimeout(() => (copyBtn.textContent = "⧉"), 1400);
   } catch {
     alert(addr);
   }
 });
 
 loadStatus();
-setInterval(loadStatus, 60000);
+setInterval(loadStatus, REFRESH_MS);
